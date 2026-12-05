@@ -1,0 +1,32 @@
+[package]
+name = "pawcompress_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "pawcompress_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = "0.21"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+fast_image_resize = { version = "5", features = ["image"] }
+imagequant = "4"
+png = "0.17"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "photo_bench"
+harness = false
+
+[profile.bench]
+debug = 1
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
